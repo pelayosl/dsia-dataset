@@ -120,15 +120,15 @@ tests/                  # pytest (+ fixtures/)
 ## Último informe de calidad
 
 <!-- QUALITY:START -->
-_Generado: 2026-10-11T21:33:26+00:00_
+_Generado: 2026-12-08T21:21:57+00:00_
 
 | Métrica | Valor |
 |---|---|
-| Periodo | 2019-01-01T00:00:00+00:00 → 2026-10-11T19:00:00+00:00 |
-| Filas | 68,180 |
-| Horas esperadas / presentes | 68,180 / 68,180 |
+| Periodo | 2019-01-01T00:00:00+00:00 → 2026-12-08T15:00:00+00:00 |
+| Filas | 69,568 |
+| Horas esperadas / presentes | 69,568 / 69,568 |
 | Índice único y creciente | True |
-| Horas sin demanda | 35 (0.0513 %) |
+| Horas sin demanda | 35 (0.0503 %) |
 | Huecos de demanda > 3 h | 1 |
 | Huecos de meteorología > 3 h | 0 |
 | Valores interpolados (demanda / meteo) | 0 / 0 |

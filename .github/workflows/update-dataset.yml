@@ -1,0 +1,63 @@
+# Refreshes the dataset every day and publishes it as an asset of the fixed release `dataset-latest`, so consumers
+# (energy_forecast's deploy build) download it from a stable URL:
+#   https://github.com/pelayosl/dsia-dataset/releases/download/dataset-latest/energy_weather_es_hourly.csv
+# Nothing is committed: the CSV lives only in the release, and `data/raw/` in the Actions cache.
+name: update-dataset
+
+on:
+  schedule:
+    - cron: "0 4 * * *"   # 04:00 UTC, before energy_forecast's daily pipeline at 05:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write   # upload release assets
+
+concurrency:
+  group: update-dataset
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: dataset-latest
+  CSV: data/output/energy_weather_es_hourly.csv
+  REPORT: data/output/quality_report.json
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90   # a full rebuild (empty cache) takes 20-40 min because of Energy-Charts rate limits
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+
+      - name: Install dependencies
+        run: uv sync --frozen
+
+      # Cache keys are immutable: save under a new key each run and restore the most recent `raw-` one
+      - name: Restore raw downloads
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
+          restore-keys: raw-
+
+      # `--update` needs the previous CSV (it reads the last date from it); without it, it rebuilds everything
+      - name: Download the previous CSV
+        run: |
+          gh release download "$RELEASE_TAG" --pattern "$(basename "$CSV")" --dir data/output --clobber \
+            || echo "No previous CSV: full build"
+
+      - name: Update the dataset
+        run: uv run python -m src.build_dataset --update
+
+      - name: Publish the CSV
+        run: gh release upload "$RELEASE_TAG" "$CSV" "$REPORT" --clobber
+
+      - name: Save raw downloads
+        if: success()
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw
+          key: raw-${{ github.run_id }}
