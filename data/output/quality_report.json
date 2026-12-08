@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-10-11T21:33:26+00:00",
-  "rows": 68180,
+  "generated_at": "2026-12-08T21:21:57+00:00",
+  "rows": 69568,
   "start": "2019-01-01T00:00:00+00:00",
-  "end": "2026-10-11T19:00:00+00:00",
+  "end": "2026-12-08T15:00:00+00:00",
   "index_unique": true,
   "index_monotonic_increasing": true,
   "duplicated_timestamps": 0,
-  "expected_hours": 68180,
-  "present_hours": 68180,
+  "expected_hours": 69568,
+  "present_hours": 69568,
   "missing_timestamps": [],
   "gaps": {
     "load_mw": [
@@ -95,6 +95,6 @@
       "examples": []
     }
   },
-  "load_missing_pct": 0.0513,
+  "load_missing_pct": 0.0503,
   "load_missing_ok": true
 }
